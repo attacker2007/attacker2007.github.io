@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172c38">
+  <meta name="description" content="A private workspace for capturing workplace decisions and keeping follow-ups on track.">
+  <title>Decision Desk — Workplace decision log</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="./" aria-label="Decision Desk home">
+        <img src="mark.svg" alt="" width="42" height="42">
+        <span>Decision<span class="brand-light">Desk</span><small>WORKSPACE</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav id="navigation" aria-label="Workspace views">
+        <button class="nav active" data-view="all"><span data-icon="grid"></span>Decision log</button>
+        <button class="nav" data-view="upcoming"><span data-icon="calendar"></span>Follow-ups <b id="navCount">0</b></button>
+        <button class="nav" data-view="closed"><span data-icon="archive"></span>Archived</button>
+      </nav>
+      <div class="side-bottom">
+        <div class="privacy"><span data-icon="shield"></span><div><strong>Private workspace</strong><small>Saved on this device</small></div></div>
+        <button class="side-action" id="backupBtn"><span data-icon="settings"></span>Data &amp; backup</button>
+      </div>
+    </aside>
+    <main>
+      <header class="topbar">
+        <div class="breadcrumb"><span>Workspace</span><span data-icon="chevron"></span><strong id="crumb">Decision log</strong></div>
+        <div class="date-pill"><span data-icon="calendar"></span><span id="today"></span></div>
+      </header>
+      <div class="content">
+        <section class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="spark"></span> WORKPLACE WORKSPACE</div>
+            <h1>Decisions, in the clear.</h1>
+            <p>Capture the why, name an owner, and keep every follow-up from slipping through the cracks.</p>
+            <button class="primary" id="newBtn"><span data-icon="plus"></span> Log a decision</button>
+          </div>
+          <svg class="hero-art" viewBox="0 0 360 230" role="img" aria-label="Illustration of connected decision notes">
+            <defs>
+              <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#a9e9d8" opacity=".28"/></pattern>
+              <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#0d3b37" flood-opacity=".24"/></filter>
+            </defs>
+            <rect width="360" height="230" fill="url(#dots)"/>
+            <path d="M38 175H78Q93 175 93 160V70Q93 56 108 56H137M227 172H287Q304 172 304 155V105" fill="none" stroke="#8fdbca" stroke-width="2" stroke-dasharray="5 5"/>
+            <g transform="translate(132 36) rotate(8 75 80)" filter="url(#shadow)">
+              <rect width="142" height="166" rx="12" fill="#8ddac7"/>
+              <rect x="-13" y="-9" width="142" height="166" rx="12" fill="#dff5e9"/>
+              <rect x="-13" y="-9" width="142" height="35" rx="12" fill="#f3fff5"/>
+              <path d="M5 8H61" stroke="#39796b" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="12" cy="51" r="8" fill="#258c78"/><path d="m8 51 3 3 5-6" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"/>
+              <path d="M29 48H99M29 56H76" stroke="#7eaea1" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="12" cy="82" r="8" fill="#258c78"/><path d="m8 82 3 3 5-6" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"/>
+              <path d="M29 79H95M29 87H67" stroke="#7eaea1" stroke-width="4" stroke-linecap="round"/>
+              <rect x="1" y="109" width="109" height="24" rx="6" fill="#b5e5d5"/>
+              <path d="M13 121H64" stroke="#4f9584" stroke-width="4" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(46 128) rotate(-12 25 25)" filter="url(#shadow)"><rect width="49" height="49" rx="12" fill="#f8c96c"/><path d="M14 24h21M24 14v21" stroke="#684d25" stroke-width="4" stroke-linecap="round"/></g>
+            <g transform="translate(280 70) rotate(12 21 21)" filter="url(#shadow)"><rect width="43" height="43" rx="12" fill="#c9baf6"/><path d="M13 16h17v12H19l-5 5v-5h-1z" fill="none" stroke="#574b80" stroke-width="2.5" stroke-linejoin="round"/></g>
+            <path d="m102 27 2 7 7 2-7 2-2 7-2-7-7-2 7-2z" fill="#f8c96c"/>
+          </svg>
+        </section>
+        <section class="metrics" aria-label="Workspace summary">
+          <button class="metric" data-metric="all"><span class="metric-icon mint" data-icon="layers"></span><span><small>Active decisions</small><strong id="activeCount">0</strong></span><span class="metric-arrow" data-icon="arrow"></span></button>
+          <button class="metric" data-metric="upcoming"><span class="metric-icon amber" data-icon="clock"></span><span><small>Due in 7 days</small><strong id="dueCount">0</strong></span><span class="metric-arrow" data-icon="arrow"></span></button>
+          <button class="metric" data-metric="closed"><span class="metric-icon lilac" data-icon="check"></span><span><small>Archived</small><strong id="closedCount">0</strong></span><span class="metric-arrow" data-icon="arrow"></span></button>
+        </section>
+        <section class="log-section">
+          <div class="section-heading"><div><div class="kicker">YOUR WORKSPACE</div><h2 id="listTitle">Decision log <span id="listCount"></span></h2></div></div>
+          <div class="toolbar">
+            <label class="search"><span data-icon="search"></span><input id="search" type="search" placeholder="Search decisions, owners, or teams" aria-label="Search decisions"></label>
+            <label class="filter"><span data-icon="filter"></span><select id="statusFilter" aria-label="Filter by status"><option value="all">All statuses</option><option value="Open">Open</option><option value="Agreed">Agreed</option><option value="Blocked">Blocked</option></select></label>
+          </div>
+          <div id="decisionList" class="decision-list"></div>
+        </section>
+        <footer>Decision Desk <span>·</span> Local-first workspace</footer>
+      </div>
+    </main>
+  </div>
+  <dialog id="editor">
+    <form id="decisionForm">
+      <div class="dialog-head"><div><div class="kicker">DECISION RECORD</div><h2 id="editorTitle">Log a decision</h2></div><button type="button" class="icon-btn" data-close="editor" aria-label="Close"><span data-icon="x"></span></button></div>
+      <label>Decision title<input name="title" required maxlength="120" placeholder="e.g. Adopt a weekly release window"></label>
+      <label>Context &amp; rationale<textarea name="reason" rows="4" maxlength="3000" placeholder="What was decided, and why?"></textarea></label>
+      <div class="form-grid"><label>Owner<input name="owner" maxlength="80" required placeholder="Name or role"></label><label>Team<input name="team" maxlength="60" placeholder="e.g. Operations"></label></div>
+      <div class="form-grid"><label>Status<select name="status"><option>Open</option><option>Agreed</option><option>Blocked</option></select></label><label>Follow-up date<input name="due" type="date"></label></div>
+      <label>Next action<input name="action" maxlength="200" placeholder="What happens next?"></label>
+      <div class="dialog-actions"><button type="button" class="secondary" data-close="editor">Cancel</button><button class="primary" type="submit">Save decision</button></div>
+    </form>
+  </dialog>
+  <dialog id="details"><div id="detailContent"></div></dialog>
+  <dialog id="backup">
+    <div class="dialog-head"><div><div class="kicker">WORKSPACE SETTINGS</div><h2>Data &amp; backup</h2></div><button class="icon-btn" data-close="backup" aria-label="Close"><span data-icon="x"></span></button></div>
+    <p>Your records stay in this browser. Export a backup to move them to another device or keep a copy.</p>
+    <div class="backup-actions"><button class="secondary" id="exportJson">Export JSON backup</button><button class="secondary" id="exportMd">Export Markdown</button><label class="secondary file-label">Import JSON<input id="importFile" type="file" accept=".json,application/json"></label></div>
+    <p class="hint">Import merges records by ID. Exported files may contain workplace information.</p>
+    <button class="secondary" id="samplesBtn">Remove example records</button>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
